@@ -1,20 +1,20 @@
 {
-	"name": "n8n-nodes-<...>",
+	"name": "n8n-nodes-google-schema-guard",
+	"description": "Validates the structure of a Google Sheet before running workflows.",
+	"author": {
+		"name": "Ahmad Shah",
+		"email": "2020-cs-5046@uosahiwal.edu.pk"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/syed-ahmad-global/n8n-nodes-google-schema-guard.git"
+	},
 	"version": "0.1.0",
-	"description": "",
 	"license": "MIT",
 	"homepage": "",
 	"keywords": [
 		"n8n-community-node-package"
 	],
-	"author": {
-		"name": "",
-		"email": ""
-	},
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/<...>/n8n-nodes-<...>.git"
-	},
 	"scripts": {
 		"build": "n8n-node build",
 		"build:watch": "tsc --watch",
@@ -36,7 +36,8 @@
 		],
 		"nodes": [
 			"dist/nodes/GithubIssues/GithubIssues.node.js",
-			"dist/nodes/Example/Example.node.js"
+			"dist/nodes/Example/Example.node.js",
+			"dist/nodes/GoogleSheetsSchemaGuard.node.js"
 		]
 	},
 	"devDependencies": {
@@ -48,5 +49,8 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"dependencies": {
+		"googleapis": "^171.0.0"
 	}
 }
