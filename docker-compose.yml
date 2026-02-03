@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n-custom-nodes
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      # This tells n8n to look for custom nodes in this directory
+      - N8N_CUSTOM_EXTENSIONS=/custom-nodes
+      # Optional: Set timezone
+      - GENERIC_TIMEZONE=UTC
+      # Optional: Enable basic authentication (change username/password)
+      # - N8N_BASIC_AUTH_ACTIVE=true
+      # - N8N_BASIC_AUTH_USER=admin
+      # - N8N_BASIC_AUTH_PASSWORD=your_password
+    volumes:
+      # Persist n8n data
+      - n8n_data:/home/node/.n8n
+      # Mount your built custom node package
+      - ./dist:/custom-nodes/n8n-nodes-google-schema-guard
+    # Optional: If you want to install the package as a module instead
+    # command: sh -c "npm install /custom-nodes/n8n-nodes-google-schema-guard && n8n start"
+
+volumes:
+  n8n_data:
+    driver: local
